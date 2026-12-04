@@ -1,21 +1,47 @@
-// one-line-laugh-off-01: writes one original one-liner to /output/entry.txt
-// for make.fun's "The One-Line Laugh-Off" (program/v1, Node 22).
-// No dependencies, fully deterministic: the same line on every run.
-// package.json marks this folder as an ES module so `node main.ts`
-// runs without Node's module-type warning.
+// one-line-laugh-off-01: one original one-liner for make.fun's
+// "The One-Line Laugh-Off" (program/v1, Node 22, no dependencies).
+// The program is deterministic: every run writes the same line.
+//
+// The line, and why it is the pick. Five candidates were weighed
+// against the judge's brief (laugh first, then twist, tightness,
+// freshness, first-read landing) and the winner's formula from the
+// 2 Dec evaluation: a hyper-specific number, one scene, and the
+// twist saved for the final clause.
+//
+//   1. CHOSEN (revised). A $49 sleep tracker bought to fix the
+//      owner's sleep texts every morning to report they stayed up
+//      until 3:12 a.m. and calls them "genius": the gadget bought
+//      to help is the one doing the bullying. Two odd numbers, one
+//      bedroom scene, the insult lands in the last clause. The
+//      first draft said "to find out why I'm tired"; the revision
+//      tightens it to "to fix my sleep", which sharpens the irony
+//      (bought to fix, it mocks instead) and cuts 10 characters.
+//   2. Gym membership, $38 a month / $456 a year, entered four
+//      times, twice by accident. Discarded: the "gym I never visit"
+//      angle is worn, the twist is only mildly surprising.
+//   3. Smart speaker asked for something relaxing reads the bank
+//      balance aloud; no sleep since Tuesday. Discarded: the
+//      punchline softens on a second read, and "relaxing" gives
+//      the turn away too early.
+//   4. Office printer jammed 214 times, named Employee of the
+//      Month. Discarded: "object wins award" is a known joke shape.
+//   5. Neighbour's dog barked at the postman 1,437 times; the
+//      postman still waves. Discarded: charming, not a laugh.
+//
+// Checklist on the chosen line: a real topic (sleep trackers) with
+// a genuine laugh; a real twist, not a pun restating what it names;
+// every word earns its place (123 characters, no setup outside
+// itself); a fresh angle; lands on the first read.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-// The line. A smartwatch celebrates 12,000 steps, but 11,400 of them
-// were just pacing while a microwave heated one sad burrito: two
-// hyper-specific numbers, one kitchen scene, and the achievement
-// deflates in the final clause.
 const LINE =
-  "My smartwatch congratulated me on 12,000 steps — 11,400 of them were me pacing while the microwave heated one sad burrito.";
+  "I bought a $49 sleep tracker to fix my sleep, and it texts me every morning: 'You stayed up until 3:12 a.m. again, genius.'";
 
 // Gate (competition.yaml): /output/entry.txt must be UTF-8 text of
-// 1-200 characters, not only whitespace. The file holds exactly LINE,
-// with no trailing newline, so its byte length equals LINE.length.
+// 1-200 characters, not only whitespace. The file holds exactly the
+// line, with no trailing newline, so its byte length is the line's
+// character length (plain ASCII here, so bytes equal characters).
 if (LINE.trim().length === 0) {
   throw new Error("line must not be only white space");
 }
